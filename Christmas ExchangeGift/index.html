@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07100b" />
+  <title>JOEMARIE.exe | Digital Wishlist</title>
+  <style>
+    :root {
+      --bg: #070c09;
+      --panel: #0d1711;
+      --panel-2: #101f16;
+      --green: #55ff91;
+      --green-dim: #25b85c;
+      --text: #e4f5e9;
+      --muted: #8da997;
+      --line: rgba(85,255,145,.22);
+      --danger: #ff7373;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(28,115,57,.18), transparent 35%),
+        linear-gradient(rgba(85,255,145,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,255,145,.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 28px 28px, 28px 28px, auto;
+      font-family: Consolas, "Courier New", monospace;
+    }
+    a { color: var(--green); }
+    .wrap { width: min(1050px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 52px; }
+    .topbar, .status, .section-head, .gift-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .topbar { border-bottom:1px solid var(--line); padding-bottom:14px; color:var(--green); font-size:13px; }
+    .online { color:var(--green); font-size:12px; }
+    .dot { display:inline-block; width:8px; height:8px; background:var(--green); border-radius:50%; margin-right:7px; box-shadow:0 0 12px var(--green); }
+    .hero { padding:48px 0 30px; }
+    .eyebrow { color:var(--green); font-size:12px; letter-spacing:2px; }
+    h1 { margin:12px 0 8px; color:var(--green); font-size:clamp(34px, 7vw, 66px); line-height:1; text-shadow:0 0 22px rgba(85,255,145,.2); }
+    .subtitle { color:var(--muted); line-height:1.7; max-width:650px; }
+    .terminal { margin-top:22px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:rgba(13,23,17,.88); box-shadow:0 12px 40px rgba(0,0,0,.22); }
+    .terminal p { margin:6px 0; font-size:13px; line-height:1.6; }
+    .prompt { color:var(--green); }
+    .section { margin-top:34px; }
+    .section-head { border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:16px; }
+    h2 { color:var(--green); font-size:17px; margin:0; letter-spacing:1px; }
+    .count { color:var(--muted); font-size:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(235px, 1fr)); gap:16px; }
+    .gift {
+      overflow:hidden; border:1px solid var(--line); border-radius:13px;
+      background:linear-gradient(160deg, rgba(16,31,22,.98), rgba(9,17,12,.98));
+      transition:transform .18s ease, border-color .18s ease;
+    }
+  
+    .gift:hover { transform:translateY(-3px); border-color:rgba(85,255,145,.65); }
+  .gift-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #ffffff;
+}
+    .no-image { height:190px; display:grid; place-items:center; color:var(--muted); border-bottom:1px solid var(--line); font-size:13px; }
+    .gift-body { padding:15px; }
+    .tag { color:var(--green); font-size:10px; letter-spacing:1.5px; }
+    .gift h3 { margin:9px 0 7px; font-size:17px; }
+    .description { color:var(--muted); font-size:12px; line-height:1.6; min-height:38px; }
+    .price { color:var(--green); font-size:16px; font-weight:bold; margin:13px 0; }
+    .gift-link { display:inline-block; text-decoration:none; border:1px solid var(--green-dim); padding:9px 12px; border-radius:7px; font-size:12px; }
+    .gift-link:hover { background:rgba(85,255,145,.1); }
+    .empty { border:1px dashed var(--line); border-radius:12px; padding:28px; color:var(--muted); text-align:center; line-height:1.8; }
+    .qr-panel { display:flex; flex-wrap:wrap; align-items:center; gap:22px; border:1px solid var(--line); border-radius:13px; padding:18px; background:var(--panel); }
+    #qrcode { background:#fff; padding:10px; border-radius:8px; width:150px; min-height:150px; display:grid; place-items:center; }
+    #qrcode img, #qrcode canvas { max-width:130px; height:auto; }
+    .qr-copy { flex:1; min-width:220px; }
+    .qr-copy p { color:var(--muted); font-size:12px; line-height:1.7; }
+    .copy-url { display:inline-block; color:var(--green); overflow-wrap:anywhere; font-size:12px; }
+    footer { margin-top:38px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:11px; text-align:center; }
+    @media (max-width:600px) { .hero { padding-top:34px; } .topbar { font-size:11px; } .gift img,.no-image { height:165px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <span>root@joemarie:~# wishlist</span>
+      <span class="online"><i class="dot"></i>SYSTEM ONLINE</span>
+    </div>
+
+    <header class="hero">
+      <div class="eyebrow">SECURE CONNECTION // CHRISTMAS 2026</div>
+      <h1>JOEMARIE</h1>
+      <div class="subtitle">You've accessed my digital gift wishlist. Browse the catalog and open a product link to see the exact item.</div>
+      <div class="terminal">
+        
+        <p>ACCESS GRANTED <span class="prompt">✓</span></p>
+        <p>MISSION: Find a gift from the catalog below.</p>
+      
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>&gt; GIFT_CATALOG</h2>
+        <span class="count" id="gift-count">0 ITEMS</span>
+      </div>
+      <div class="grid" id="gift-grid"></div>
+    </section>
+
+    
+
+    <footer>POWERED BY CHRISTMAS.EXE // BUILT BY AN IT GUY © 2026</footer>
+  </main>
+
+  <!--
+    ============================================================
+    HOW TO ADD YOUR GIFTS:
+    1. Find the GIFT LIST below.
+    2. Copy one { ... } item and paste it as another item.
+    3. Replace name, description, price, image and link.
+    4. Use a direct image URL for "image" (or leave it as "").
+    5. Use the exact shopping/product URL for "link".
+    6. Save index.html and upload it again to your website host.
+
+    Example:
+    {
+      name: "Mechanical Keyboard",
+      description: "Hot-swappable RGB keyboard",
+      price: "₱2,500",
+      image: "https://example.com/keyboard.jpg",
+      link: "https://example.com/product"
+    }
+    ============================================================
+  -->
+  <script>
+    // ===================== GIFT LIST: EDIT THIS PART =====================
+    const gifts = [
+       //Add your gift entries here. Delete the // to activate an example.
+       {
+         name: "AquaFlask Quench",
+         description: "Our exchange gift budget is ₱1,000. However, if the item exceeds the allotted budget, I'm more than willing to shoulder the additional cost.",
+         price: "₱1,100",
+         image: "Photo/Aquaflask.avif",
+         link: "https://s.shopee.ph/70MCS2kDvA"
+       },
+       {
+         name: "DIGITAL CASH OPTION",
+         description: "If none of the items on my wishlist are available, or you're having a hard time finding them, digital cash is totally fine!",
+         price: "₱1,000",
+         image: "Photo/Cash.jpg",
+        
+       },
+    ];
+    // =================== END OF EDITABLE GIFT LIST ======================
+
+    const grid = document.getElementById("gift-grid");
+    const count = document.getElementById("gift-count");
+
+    function renderGifts() {
+      count.textContent = `${gifts.length} ITEM${gifts.length === 1 ? "" : "S"}`;
+      if (!gifts.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
+          <div style="color:var(--green);font-size:24px;margin-bottom:8px">[ DATABASE EMPTY ]</div>
+          No gifts have been added yet.<br>
+          Edit the <b>gifts</b> list inside index.html to add your wishlist items.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = gifts.map((gift, index) => {
+        const safeName = escapeHtml(gift.name || "Untitled gift");
+        const safeDescription = escapeHtml(gift.description || "No description provided.");
+        const safePrice = escapeHtml(gift.price || "Price not specified");
+        const image = gift.image ? `<img src="${escapeAttribute(gift.image)}" alt="${safeName}" onerror="this.outerHTML='<div class=&quot;no-image&quot;>IMAGE NOT AVAILABLE</div>'">` : `<div class="no-image">[ IMAGE NOT ADDED ]</div>`;
+        const link = gift.link ? `<a class="gift-link" href="${escapeAttribute(gift.link)}" target="_blank" rel="noopener noreferrer">OPEN PRODUCT LINK ↗</a>` : `<span class="count">PRODUCT LINK NOT ADDED</span>`;
+        return `<article class="gift">
+          ${image}
+          <div class="gift-body">
+            <div class="tag">GIFT_${String(index + 1).padStart(2, "0")}</div>
+            <h3>${safeName}</h3>
+            <div class="description">${safeDescription}</div>
+            <div class="price">${safePrice}</div>
+            ${link}
+          </div>
+        </article>`;
+      }).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      })[char]);
+    }
+    function escapeAttribute(value) { return escapeHtml(value); }
+
+    renderGifts();
+
+    // QR is generated automatically once the site has a public URL.
+    const currentUrl = window.location.href;
+    const siteUrl = document.getElementById("site-url");
+    const isLocal = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if (!isLocal && currentUrl.startsWith("http")) {
+      siteUrl.href = currentUrl;
+      siteUrl.textContent = currentUrl;
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+      script.onload = () => {
+        document.getElementById("qrcode").innerHTML = "";
+        new QRCode(document.getElementById("qrcode"), {
+          text: currentUrl, width: 130, height: 130,
+          colorDark: "#07100b", colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      };
+      document.head.appendChild(script);
+    } else {
+      siteUrl.textContent = "QR will be generated after publishing this website online.";
+      siteUrl.removeAttribute("href");
+    }
+  </script>
+</body>
+</html>
